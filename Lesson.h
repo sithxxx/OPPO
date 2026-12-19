@@ -1,5 +1,5 @@
-#ifndef LESSON_H
-#define LESSON_H
+#ifndef PRACTICE_2_LESSON_H_
+#define PRACTICE_2_LESSON_H_
 
 #include <chrono>
 #include <iosfwd>
@@ -8,15 +8,16 @@
 
 class Lesson {
  public:
-  static std::optional<Lesson> fromDescription(const std::string& description);
-  void print(std::ostream& output) const;
+  static std::optional<Lesson> FromDescription(const std::string& description);
+  void Print(std::ostream& output) const;
 
  private:
-  Lesson(std::chrono::year_month_day date, std::string room, std::string teacher);
+  Lesson(std::chrono::year_month_day date, std::string room,
+         std::string teacher);
 
-  std::chrono::year_month_day m_date;
-  std::string m_room;
-  std::string m_teacher;
+  std::chrono::year_month_day date_;
+  std::string room_;
+  std::string teacher_;
 };
 
-#endif
+#endif  // PRACTICE_2_LESSON_H_

@@ -1,19 +1,25 @@
+#include <iostream>
+#include <string>
+
 #include "Lesson.h"
 
-#include <iostream>
+namespace {
+
+int ReportError(const char* message) {
+  std::cerr << message << '\n';
+  return 1;
+}
+
+}  // namespace
 
 int main() {
   std::string description;
   if (!std::getline(std::cin, description)) {
-    std::cerr << "Входная строка отсутствует.\n";
-    return 1;
+    return ReportError("Входная строка отсутствует.");
   }
-
-  const auto lesson = Lesson::fromDescription(description);
+  const auto lesson = Lesson::FromDescription(description);
   if (!lesson) {
-    std::cerr << "Некорректное описание учебного занятия.\n";
-    return 1;
+    return ReportError("Некорректное описание учебного занятия.");
   }
-
-  lesson->print(std::cout);
+  lesson->Print(std::cout);
 }

@@ -1,0 +1,16 @@
+test_entry_point (test_lesson.ConsoleTests.test_entry_point) ... ok
+test_failure (test_lesson.ConsoleTests.test_failure) ... ok
+test_success (test_lesson.ConsoleTests.test_success) ... ok
+test_calendar (test_lesson.ParserTests.test_calendar) ... ok
+test_date_format (test_lesson.ParserTests.test_date_format) ... ok
+test_empty_fields (test_lesson.ParserTests.test_empty_fields) ... ok
+test_escapes (test_lesson.ParserTests.test_escapes) ... ok
+test_invalid_calendar (test_lesson.ParserTests.test_invalid_calendar) ... ok
+test_spaces (test_lesson.ParserTests.test_spaces) ... ok
+test_structure (test_lesson.ParserTests.test_structure) ... ok
+test_wrong_type (test_lesson.ParserTests.test_wrong_type) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK

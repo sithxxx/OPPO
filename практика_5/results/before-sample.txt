@@ -1,0 +1,25 @@
+
+  _     ._   __/__   _ _  _  _ _/_   Recorded: 10:32:18  Samples:  929
+ /_//_/// /_\ / //_// / //_'/ //     Duration: 0.929     CPU time: 0.929
+/   _/                      v5.1.4
+
+Profile at ./bench.py:40
+
+0.929 <module>  bench.py:1
+└─ 0.929 batch  bench.py:20
+   ├─ 0.890 LessonParser.parse  lesson.py:37
+   │  ├─ 0.309 _text  lesson.py:48
+   │  │  ├─ 0.215 sub  re/__init__.py:183
+   │  │  │     [5 frames hidden]  re, <built-in>
+   │  │  ├─ 0.072 [self]  lesson.py
+   │  │  └─ 0.022 str.strip  <built-in>
+   │  ├─ 0.190 parse  lesson.py:20
+   │  │  ├─ 0.120 fullmatch  re/__init__.py:169
+   │  │  │     [3 frames hidden]  re, <built-in>
+   │  │  ├─ 0.046 [self]  lesson.py
+   │  │  └─ 0.016 str.replace  <built-in>
+   │  ├─ 0.151 Pattern.fullmatch  <built-in>
+   │  ├─ 0.136 [self]  lesson.py
+   │  ├─ 0.062 Lesson.__init__  <string>:2
+   │  └─ 0.033 Match.groups  <built-in>
+   └─ 0.039 [self]  bench.py

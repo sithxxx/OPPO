@@ -1,0 +1,54 @@
+test_invalid_encoding (test_quality.QualityTests.test_invalid_encoding) ... ERROR
+test_line_boundaries (test_quality.QualityTests.test_line_boundaries) ... FAIL
+test_read_failure (test_quality.QualityTests.test_read_failure) ... ERROR
+test_round_trip (test_quality.QualityTests.test_round_trip) ... ok
+
+======================================================================
+ERROR: test_invalid_encoding (test_quality.QualityTests.test_invalid_encoding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./test_quality.py", line 39, in test_invalid_encoding
+    self.assertEqual(run(source, output, errors), 1)
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./main.py", line 19, in run
+    line = source.readline()
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+
+======================================================================
+ERROR: test_read_failure (test_quality.QualityTests.test_read_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./test_quality.py", line 49, in test_read_failure
+    self.assertEqual(run(BrokenInput(), StringIO(), errors), 1)
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./main.py", line 19, in run
+    line = source.readline()
+  File "./test_quality.py", line 46, in readline
+    raise OSError("read failed")
+OSError: read failed
+
+======================================================================
+FAIL: test_line_boundaries (test_quality.QualityTests.test_line_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./test_quality.py", line 23, in test_line_boundaries
+    st.sampled_from("\v\f\x1c\x1d\x1e\x85\u2028\u2029"),
+           ^^^^^^^
+  File "<env>/lib/python3.13/site-packages/hypothesis/core.py", line 2416, in wrapped_test
+    raise the_error_hypothesis_found
+  File "./test_quality.py", line 32, in test_line_boundaries
+    self.assertEqual(run(source, output, errors), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+Failing test case: test_line_boundaries(
+    # The test always failed when commented parts were varied together.
+    self=<test_quality.QualityTests testMethod=test_line_boundaries>,
+    separator='\x0b',  # or any other generated value
+    field='room',  # or any other generated value
+)
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.200s
+
+FAILED (failures=1, errors=2)

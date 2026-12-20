@@ -1,0 +1,8 @@
+lesson.py:13:7: D101 Missing docstring in public class
+lesson.py:19:7: D101 Missing docstring in public class
+lesson.py:21:9: D102 Missing docstring in public method
+lesson.py:30:7: D101 Missing docstring in public class
+lesson.py:37:9: D102 Missing docstring in public method
+main.py:9:5: D103 Missing docstring in public function
+main.py:18:5: D103 Missing docstring in public function
+Found 7 errors.

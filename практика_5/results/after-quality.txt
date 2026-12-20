@@ -1,0 +1,9 @@
+test_invalid_encoding (test_quality.QualityTests.test_invalid_encoding) ... ok
+test_line_boundaries (test_quality.QualityTests.test_line_boundaries) ... ok
+test_read_failure (test_quality.QualityTests.test_read_failure) ... ok
+test_round_trip (test_quality.QualityTests.test_round_trip) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.155s
+
+OK

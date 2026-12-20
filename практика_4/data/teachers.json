@@ -1,0 +1,26 @@
+[
+  {
+    "id": "T01",
+    "surname": "Ким",
+    "first": "Анна",
+    "patronymic": "Олеговна",
+    "phone": "+70000000001",
+    "experience": 8
+  },
+  {
+    "id": "T02",
+    "surname": "Орлов",
+    "first": "Иван",
+    "patronymic": "Сергеевич",
+    "phone": "+70000000002",
+    "experience": 6
+  },
+  {
+    "id": "T03",
+    "surname": "Соколова",
+    "first": "Елена",
+    "patronymic": "Викторовна",
+    "phone": "+70000000003",
+    "experience": 3
+  }
+]

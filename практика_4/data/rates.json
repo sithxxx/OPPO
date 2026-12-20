@@ -1,0 +1,14 @@
+[
+  {
+    "subject": "D01",
+    "kind": "lecture",
+    "month": "2026-09",
+    "kopecks": 120000
+  },
+  {
+    "subject": "D01",
+    "kind": "practice",
+    "month": "2026-09",
+    "kopecks": 100000
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "teacher": "T01",
+    "group": "ПК-26",
+    "subject": "D01",
+    "kind": "lecture",
+    "month": "2026-09",
+    "hours": 12
+  },
+  {
+    "teacher": "T01",
+    "group": "ПК-26",
+    "subject": "D01",
+    "kind": "lecture",
+    "month": "2026-08",
+    "hours": 6
+  }
+]

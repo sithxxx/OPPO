@@ -2,4 +2,5 @@
 __pycache__/
 .coverage
 /output/
-/практика_1/
+/практика_1/*.pdf
+/практика_1/variant9/lesson

@@ -10,6 +10,7 @@ from lesson import Lesson
 def arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Список занятий")
     parser.add_argument("file", type=Path, help="файл занятий UTF-8")
+    parser.add_argument("--teacher", action="append", help="ФИО целиком")
     return parser.parse_args()
 
 
@@ -39,9 +40,23 @@ def load_lessons(path: Path) -> list[Lesson]:
     return lessons
 
 
+def by_teacher(lessons: list[Lesson], teachers: list[str]) -> list[Lesson]:
+    names = {name.strip().casefold() for name in teachers}
+    return [
+        item for item in lessons if item.teacher.strip().casefold() in names
+    ]
+
+
+def select_lessons(args: argparse.Namespace) -> list[Lesson]:
+    lessons = load_lessons(args.file)
+    if args.teacher:
+        lessons = by_teacher(lessons, args.teacher)
+    return lessons
+
+
 def main() -> int:
     try:
-        lessons = load_lessons(arguments().file)
+        lessons = select_lessons(arguments())
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1

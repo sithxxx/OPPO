@@ -73,3 +73,17 @@ class LessonTests(unittest.TestCase):
                 if isinstance(node, ast.FunctionDef):
                     self.assertLessEqual(node.end_lineno - node.lineno + 1,
                                          10, node.name)
+
+    def test_teacher(self):
+        selected = rooms("--teacher", " иВаНоВ И. И. ")
+        self.assertEqual(selected, ["А-305", "Б-201"])
+
+    def test_multiple_teachers(self):
+        selected = rooms("--teacher", "Соколова А. В.", "--teacher",
+                         "Петров П. А.")
+        self.assertEqual(selected, ["УЛК 3-17", "В-102"])
+
+    def test_no_partial_matches(self):
+        result = run_cli("--teacher", "Иванов")
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stdout.strip(), "Занятия не найдены.")

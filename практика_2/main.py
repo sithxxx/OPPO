@@ -10,6 +10,7 @@ from lesson import Lesson
 def arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Список занятий")
     parser.add_argument("file", type=Path, help="файл занятий UTF-8")
+    parser.add_argument("--sort-date", action="store_true", help="по дате")
     return parser.parse_args()
 
 
@@ -39,9 +40,20 @@ def load_lessons(path: Path) -> list[Lesson]:
     return lessons
 
 
+def by_date(lessons: list[Lesson]) -> list[Lesson]:
+    return sorted(lessons, key=lambda item: item.date)
+
+
+def select_lessons(args: argparse.Namespace) -> list[Lesson]:
+    lessons = load_lessons(args.file)
+    if args.sort_date:
+        lessons = by_date(lessons)
+    return lessons
+
+
 def main() -> int:
     try:
-        lessons = load_lessons(arguments().file)
+        lessons = select_lessons(arguments())
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1

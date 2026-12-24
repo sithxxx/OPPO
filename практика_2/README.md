@@ -10,3 +10,5 @@ python3 -m unittest -v
 ```
 
 [Техническое задание](ТЗ.md)
+
+Для устойчивой сортировки по дате выполните `python3 main.py lessons.txt --sort-date`.

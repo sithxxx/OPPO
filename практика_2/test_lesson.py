@@ -73,3 +73,7 @@ class LessonTests(unittest.TestCase):
                 if isinstance(node, ast.FunctionDef):
                     self.assertLessEqual(node.end_lineno - node.lineno + 1,
                                          10, node.name)
+
+    def test_sort_stability(self):
+        selected = rooms("--sort-date")
+        self.assertEqual(selected, ["УЛК 3-17", "Б-201", "В-102", "А-305"])

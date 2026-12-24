@@ -11,6 +11,7 @@ def arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Список занятий")
     parser.add_argument("file", type=Path, help="файл занятий UTF-8")
     parser.add_argument("--teacher", action="append", help="ФИО целиком")
+    parser.add_argument("--sort-date", action="store_true", help="по дате")
     return parser.parse_args()
 
 
@@ -47,10 +48,16 @@ def by_teacher(lessons: list[Lesson], teachers: list[str]) -> list[Lesson]:
     ]
 
 
+def by_date(lessons: list[Lesson]) -> list[Lesson]:
+    return sorted(lessons, key=lambda item: item.date)
+
+
 def select_lessons(args: argparse.Namespace) -> list[Lesson]:
     lessons = load_lessons(args.file)
     if args.teacher:
         lessons = by_teacher(lessons, args.teacher)
+    if args.sort_date:
+        lessons = by_date(lessons)
     return lessons
 
 

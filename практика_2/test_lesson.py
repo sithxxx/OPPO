@@ -87,3 +87,11 @@ class LessonTests(unittest.TestCase):
         result = run_cli("--teacher", "Иванов")
         self.assertEqual(result.returncode, 0)
         self.assertEqual(result.stdout.strip(), "Занятия не найдены.")
+
+    def test_sort_stability(self):
+        selected = rooms("--sort-date")
+        self.assertEqual(selected, ["УЛК 3-17", "Б-201", "В-102", "А-305"])
+
+    def test_combined(self):
+        selected = rooms("--teacher", "Иванов И. И.", "--sort-date")
+        self.assertEqual(selected, ["Б-201", "А-305"])
